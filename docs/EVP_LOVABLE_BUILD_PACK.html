@@ -1,0 +1,885 @@
+<title>EVP Lovable Build Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --deep:#071A2C; --navy:#0D2D49; --horizon:#2E5F86; --brass:#B08D57;
+  --slate:#44586B; --mist:#E8EDF2; --paper:#FBFCFD; --white:#FFFFFF;
+  --good:#147D51; --warn:#8A6820; --crit:#B23A2E;
+
+  --ground:var(--paper); --surface:var(--white); --bandbg:var(--mist);
+  --ink:var(--navy); --ink-2:var(--slate); --link:var(--horizon);
+  --rule:rgba(13,45,73,.16); --rule-soft:rgba(13,45,73,.09);
+  --inverse-ink:#FFFFFF; --inverse-ink-2:rgba(255,255,255,.72);
+  --codebg:#F1F4F7; --codeink:#0D2D49;
+
+  --display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',monospace;
+  --measure:900px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#050F1B; --surface:#0B2136; --bandbg:#081A2B;
+    --ink:#E6EDF4; --ink-2:#9BAEC0; --link:#8FB4D4;
+    --rule:rgba(176,141,87,.26); --rule-soft:rgba(255,255,255,.10);
+    --good:#4FBF8B; --warn:#D3A64A; --crit:#E1796B;
+    --inverse-ink:#E6EDF4; --inverse-ink-2:rgba(230,237,244,.66);
+    --codebg:#08192A; --codeink:#CFDCE8;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#050F1B; --surface:#0B2136; --bandbg:#081A2B;
+  --ink:#E6EDF4; --ink-2:#9BAEC0; --link:#8FB4D4;
+  --rule:rgba(176,141,87,.26); --rule-soft:rgba(255,255,255,.10);
+  --good:#4FBF8B; --warn:#D3A64A; --crit:#E1796B;
+  --inverse-ink:#E6EDF4; --inverse-ink-2:rgba(230,237,244,.66);
+  --codebg:#08192A; --codeink:#CFDCE8;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--link);text-decoration:none;border-bottom:1px solid var(--rule)}
+a:hover{border-bottom-color:var(--link)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin:0;text-wrap:balance;line-height:1.14}
+h2{font-size:clamp(25px,3.6vw,34px)}
+h3{font-size:20px;letter-spacing:.045em}
+p{margin:0 0 1.05em}p:last-child{margin-bottom:0}
+strong{font-weight:600}
+code{font-family:var(--mono);font-size:.87em;background:var(--bandbg);padding:1px 5px;border:1px solid var(--rule-soft);color:var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--slate)}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 26px}
+.band{background:var(--deep);color:var(--inverse-ink)}
+.band .eyebrow{color:var(--brass)}
+.tint{background:var(--bandbg)}
+section{padding:56px 0}
+.shead{margin-bottom:28px}
+.shead .eyebrow{display:block;margin-bottom:11px}
+.shead h2{margin-bottom:13px}
+.shead .sub{color:var(--ink-2);font-weight:300;font-size:17px;max-width:640px;margin:0}
+.band .shead .sub{color:var(--inverse-ink-2)}
+
+/* masthead */
+.mast{background:var(--deep);color:#fff;border-bottom:2px solid var(--brass);padding:46px 0 40px}
+.markrow{display:flex;align-items:center;gap:13px;margin-bottom:30px}
+.markrow svg{width:32px;height:32px;flex:none;color:#fff}
+.markrow b{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:13.5px;line-height:1.1;display:block}
+.markrow span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);display:block;margin-top:3px}
+.mast h1{font-size:clamp(31px,5.6vw,52px);color:#fff;margin:0 0 18px}
+.mast .lede{font-weight:300;font-size:clamp(16.5px,2vw,19px);color:rgba(255,255,255,.86);max-width:660px;margin:0}
+.metarow{display:flex;flex-wrap:wrap;margin-top:30px;border-top:1px solid rgba(176,141,87,.5);padding-top:15px}
+.metarow div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);padding-right:19px;margin-right:19px;border-right:1px solid rgba(176,141,87,.4)}
+.metarow div:last-child{border-right:0;margin-right:0;padding-right:0}
+
+/* note */
+.note{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--brass);padding:22px 24px}
+.note .eyebrow{display:block;color:var(--brass);margin-bottom:9px}
+.note p{font-size:15.5px;color:var(--ink-2)}
+.note p strong{color:var(--ink)}
+.note.warnbox{border-top-color:var(--warn)}
+.note.warnbox .eyebrow{color:var(--warn)}
+
+/* how-to steps */
+.hows{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
+.how{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px 22px;background:var(--surface)}
+.how .n{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--brass);display:block;margin-bottom:9px}
+.how b{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:17px;font-weight:600;display:block;margin-bottom:7px;color:var(--ink)}
+.how p{font-size:14.5px;color:var(--ink-2);margin:0}
+@media (max-width:760px){.hows{grid-template-columns:1fr}}
+
+/* prompt cards */
+.plist{display:flex;flex-direction:column;gap:16px}
+.pc{border:1px solid var(--rule);background:var(--surface)}
+.pc.key{border-color:var(--brass)}
+.pchead{display:flex;align-items:center;gap:13px;padding:12px 15px;background:var(--bandbg);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.pc.key .pchead{background:var(--deep)}
+.pc.key .pt{color:#fff}
+.pn{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;color:var(--brass);flex:none}
+.pt{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-weight:600;font-size:16.5px;color:var(--ink);flex:1;line-height:1.2;min-width:180px}
+.tag{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--rule);color:var(--ink-2);flex:none}
+.pc.key .tag{color:var(--brass);border-color:rgba(176,141,87,.6)}
+.copy{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--rule);padding:7px 12px;cursor:pointer;flex:none;border-radius:0}
+.pc.key .copy{color:#fff;border-color:rgba(176,141,87,.7)}
+.copy:hover{background:var(--brass);border-color:var(--brass);color:#fff}
+.copy[data-done="1"]{background:var(--good);border-color:var(--good);color:#fff}
+.pbody{padding:19px 21px 21px}
+.why{font-size:14px;color:var(--ink-2);border-left:2px solid var(--brass);padding-left:13px;margin-bottom:17px}
+.why strong{color:var(--ink)}
+pre.ptext{margin:0;font-family:var(--body);font-weight:300;font-size:14.8px;line-height:1.6;white-space:pre-wrap;word-wrap:break-word;color:var(--ink)}
+pre.ptext b{font-weight:600}
+pre.ptext .blk{display:block;font-family:var(--mono);font-size:12.6px;line-height:1.55;background:var(--codebg);color:var(--codeink);border:1px solid var(--rule);padding:13px 15px;margin:11px 0;overflow-x:auto;white-space:pre}
+.verify{margin-top:17px;border-top:1px solid var(--rule-soft);padding-top:14px}
+.verify .eyebrow{display:block;color:var(--good);margin-bottom:8px}
+.verify ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.verify li{font-size:14px;color:var(--ink-2);padding-left:19px;position:relative;line-height:1.5}
+.verify li::before{content:"";position:absolute;left:0;top:.52em;width:9px;height:5px;border-left:1.5px solid var(--good);border-bottom:1.5px solid var(--good);transform:rotate(-45deg)}
+
+/* table */
+.tbox{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
+th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+thead th{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);background:var(--bandbg);border-bottom:1px solid var(--rule)}
+tbody tr:last-child td{border-bottom:0}
+td.k{font-family:var(--mono);font-size:12px;color:var(--brass);white-space:nowrap;width:1%}
+td.dim{color:var(--ink-2)}
+.foot{background:var(--deep);color:var(--inverse-ink-2);border-top:2px solid var(--brass);padding:32px 0;font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="markrow">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8.5" ry="19"/>
+        <path d="M5 24h38M8.6 14h30.8M8.6 34h30.8"/>
+      </svg>
+      <div><b>Expert Vacation Planners</b><span>Lovable Build Pack</span></div>
+    </div>
+    <h1>Fourteen prompts, in order, built not to break.</h1>
+    <p class="lede">Ordered by revenue impact. Every prompt is additive, names the exact files and routes to touch, and ends with a check you can run in ten seconds before moving on.</p>
+    <div class="metarow"><div>14 Prompts</div><div>Paste one at a time</div><div>Revert point after each</div></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow">Before you paste anything</span>
+      <h2>How to run this without breaking the site</h2>
+    </div>
+    <div class="hows">
+      <div class="how"><span class="n">01</span><b>One at a time</b><p>Paste a single prompt, let the build finish, look at the preview, run the check, then move on. Lovable degrades badly when handed several instructions at once.</p></div>
+      <div class="how"><span class="n">02</span><b>Rename your revert point</b><p>Lovable keeps version history. After each prompt passes its check, open History and label that version — “after P4, intake live.” Reverting is then one click, not archaeology.</p></div>
+      <div class="how"><span class="n">03</span><b>Fix before you continue</b><p>If a check fails, do not paste the next prompt. Use the repair prompt at the bottom of this page, or revert to the last good version and re-run.</p></div>
+    </div>
+    <div style="margin-top:22px">
+      <div class="note warnbox">
+        <span class="eyebrow">The one thing most likely to break your site</span>
+        <p>Your project uses shadcn/ui, which reads every color as <code>hsl(var(--background))</code>. If Lovable writes a <strong>hex value</strong> into those variables, every component on the site loses its color at once. <strong>Prompt 2 hands Lovable the brand palette already converted to the space-separated HSL format it needs</strong>, so it never has to guess. Do not edit those numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow">Order of operations</span>
+      <h2>Why this order</h2>
+      <p class="sub">Prompts 1–3 are foundation: they take about ten minutes and everything after them inherits the result, so running them first prevents building the whole site twice. From Prompt 4 down it is pure revenue order.</p>
+    </div>
+    <div class="tbox">
+      <table>
+        <thead><tr><th>#</th><th>Prompt</th><th>Why it sits here</th></tr></thead>
+        <tbody>
+          <tr><td class="k">P1</td><td><strong>Guardrails</strong></td><td class="dim">No visual change. Stops the other thirteen from breaking anything</td></tr>
+          <tr><td class="k">P2</td><td><strong>Brand tokens &amp; type</strong></td><td class="dim">Everything built after this inherits the identity automatically</td></tr>
+          <tr><td class="k">P3</td><td><strong>Copy rules + title fix</strong></td><td class="dim">Kills the “AI-Powered” title today, and stops it regenerating later</td></tr>
+          <tr><td class="k">P4</td><td><strong>/start — Fora intake</strong></td><td class="dim"><strong>Leads start arriving.</strong> The highest-value single change on the list</td></tr>
+          <tr><td class="k">P5</td><td><strong>Header, footer, mobile CTA</strong></td><td class="dim">Puts the CTA and the phone number on every page at once</td></tr>
+          <tr><td class="k">P6</td><td><strong>Homepage hero + three doors</strong></td><td class="dim">Fixes the positioning where most visitors land</td></tr>
+          <tr><td class="k">P7</td><td><strong>/sports</strong></td><td class="dim">Most differentiated, least competitive, highest ticket</td></tr>
+          <tr><td class="k">P8</td><td><strong>Proof + what planning costs</strong></td><td class="dim">Answers the two objections that stop people submitting</td></tr>
+          <tr><td class="k">P9–P10</td><td>/groups, /private</td><td class="dim">The remaining two verticals</td></tr>
+          <tr><td class="k">P11–P12</td><td>/about, /how-it-works, /destinations</td><td class="dim">Credibility and proof depth</td></tr>
+          <tr><td class="k">P13–P14</td><td>SEO infrastructure, analytics &amp; QA</td><td class="dim">Compounding value, but slower to pay back than conversion work</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow">Paste these</span>
+      <h2>The fourteen prompts</h2>
+    </div>
+    <div class="plist">
+
+      <article class="pc key">
+        <div class="pchead"><span class="pn">P1</span><span class="pt">Guardrails</span><span class="tag">No code change</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why"><strong>Do not skip this.</strong> It is the difference between thirteen safe prompts and thirteen chances to lose your site. The last line stops Lovable editing anything in response.</p>
+<pre class="ptext">These are standing rules for this project. Apply them to every prompt I give you from now on.
+
+1. <b>ADDITIVE ONLY.</b> Never delete an existing page, route, component, or file unless I explicitly use the word "delete". If something needs replacing, replace its contents in place — do not remove the file.
+
+2. <b>ROUTING.</b> This is a React + Vite + React Router app. Whenever you create a new page:
+   - Create the page component in src/pages/
+   - Register its &lt;Route&gt; in src/App.tsx
+   - The catch-all route &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt; must ALWAYS remain the LAST route in the list. Never add a route after it.
+   - Confirm the new path loads without a 404 before you tell me it is done.
+
+3. <b>DO NOT BREAK THE BUILD.</b> After every change, confirm the project compiles with no TypeScript or import errors. If a change needs a new dependency, install it properly — never import a package that is not in package.json.
+
+4. <b>DO NOT REPLACE THE TAILWIND THEME.</b> Only add to theme.extend in tailwind.config.ts. Never overwrite the content globs, the existing plugins, or the whole theme object.
+
+5. <b>DO NOT RENAME CSS VARIABLES.</b> The shadcn/ui components in this project read colors as hsl(var(--background)). Keep every existing variable name, and keep every value in the space-separated "H S% L%" format with no hsl() wrapper and no hex. Putting a hex value in those variables breaks every component on the site.
+
+6. <b>NO BROKEN IMAGES.</b> Never reference an image path that does not exist in /public or /src/assets. If I have not given you an image, use a solid dark navy block as the placeholder instead of a broken img tag.
+
+7. <b>NO PLACEHOLDER TEXT.</b> Never output "lorem ipsum", "[insert text here]", or invented facts, statistics, testimonials, or credentials. Use only the copy I give you. If you need information I have not supplied, leave a clearly marked TODO comment in the code and tell me.
+
+8. <b>ONE CHANGE AT A TIME.</b> Do only what the current prompt asks. Do not redesign, refactor, or "improve" anything I did not mention.
+
+9. <b>REPORT.</b> End every response with a short list of the files you created or modified and any route you added.
+
+Confirm you understand these rules. Do not change any code in response to this message.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul><li>Lovable replied with a confirmation and <strong>did not modify any files</strong>. If it edited code, revert and paste again.</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc key">
+        <div class="pchead"><span class="pn">P2</span><span class="pt">Brand tokens &amp; typography</span><span class="tag">Foundation</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">The HSL values below are your brand palette pre-converted to the exact format shadcn needs. <strong>Do not alter the numbers</strong> — they are what stops the color system breaking.</p>
+<pre class="ptext">Apply the Expert Vacation Planners brand kit to the design system. Styling only — do not change any page content in this prompt.
+
+<b>STEP 1 — index.css color tokens.</b> Replace the VALUES of the existing shadcn variables in the :root block with these. Keep every variable name exactly as it is, and keep this space-separated HSL format — no hsl() wrapper, no hex:
+<span class="blk">--background:            210 33% 99%;
+--foreground:            208 70% 17%;
+--card:                    0  0% 100%;
+--card-foreground:       208 70% 17%;
+--popover:                 0  0% 100%;
+--popover-foreground:    208 70% 17%;
+--primary:               208 70% 17%;
+--primary-foreground:      0  0% 100%;
+--secondary:             210 28% 93%;
+--secondary-foreground:  208 70% 17%;
+--muted:                 210 28% 93%;
+--muted-foreground:      209 22% 34%;
+--accent:                 36 36% 52%;
+--accent-foreground:     209 73% 10%;
+--destructive:             5 59% 44%;
+--destructive-foreground:  0  0% 100%;
+--border:                207 15% 88%;
+--input:                 207 15% 88%;
+--ring:                   36 36% 52%;
+--radius:                0rem;</span>
+Then add these brand-named variables alongside them, in the same HSL format:
+<span class="blk">--evp-navy:    208 70% 17%;   /* Meridian Navy  #0D2D49 */
+--evp-deep:    209 73% 10%;   /* Deep Water     #071A2C */
+--evp-horizon: 207 49% 35%;   /* Horizon        #2E5F86 */
+--evp-brass:    36 36% 52%;   /* Brass          #B08D57 */
+--evp-slate:   209 22% 34%;   /* Slate Ink      #44586B */
+--evp-mist:    210 28% 93%;   /* Sea Mist       #E8EDF2 */
+--evp-paper:   210 33% 99%;   /* Chart White    #FBFCFD */</span>
+If a .dark block already exists in index.css, leave it in place and set its values to the same navy family so nothing renders unreadable — but do NOT add a dark-mode toggle to the site, and make sure the html element does not carry the "dark" class. This is a light-mode marketing site.
+
+<b>STEP 2 — tailwind.config.ts.</b> Inside theme.extend only, add:
+- colors: navy, deep, horizon, brass, slate, mist, paper — each mapped as hsl(var(--evp-...)).
+- fontFamily: display: ['"Cormorant Garamond"','Georgia','serif'], sans: ['"IBM Plex Sans"','system-ui','sans-serif'], mono: ['"IBM Plex Mono"','ui-monospace','monospace'].
+Do not touch the content globs, the plugins array, or anything outside theme.extend.
+
+<b>STEP 3 — fonts.</b> In index.html, add to &lt;head&gt;:
+<span class="blk">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;display=swap"&gt;</span>
+Also set &lt;meta name="theme-color" content="#0D2D49"&gt;.
+
+<b>STEP 4 — base styles in index.css.</b>
+- body uses the IBM Plex Sans stack, 16px minimum, color foreground, background background.
+- h1, h2, h3, h4 use Cormorant Garamond 600, text-transform uppercase, letter-spacing 0.05em, minimum 20px. Never use the display face for body text.
+- Add a .mono utility using IBM Plex Mono for numbers, dates, prices, phone numbers, and small uppercase eyebrow labels (letter-spacing 0.14em, 10–11px, muted-foreground color).
+- Add a global rule setting border-radius to 0 on every element, including buttons, cards, inputs, images and badges. The identity is engraved; rounded corners read as software.
+- Remove box-shadows and gradients from the base component styles. Separation comes from 1px borders in the border color and from background tint changes.
+- Give every focusable element a visible focus state: a 2px square outline in the brass color.
+
+Do not restyle or rewrite any page content. This prompt changes the design system only.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li>The site still renders — text, buttons and cards all have color. <strong>If anything went black, white or transparent, a hex value got into the HSL variables.</strong> Revert and re-paste.</li>
+              <li>Nothing has rounded corners any more.</li>
+              <li>Headings render in a serif face; body text renders in IBM Plex Sans.</li>
+              <li>No build errors in the Lovable console.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc key">
+        <div class="pchead"><span class="pn">P3</span><span class="pt">Copy rules + kill the AI title</span><span class="tag">Foundation</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Highest leverage prompt in the pack. Without it Lovable regenerates “AI-powered” language on every new page you ask for. It also fixes your worst live problem — the title tag — in the same pass.</p>
+<pre class="ptext">Two things: a permanent set of writing rules, and one immediate fix.
+
+<b>PART 1 — writing rules. Apply to every page you generate from now on, and rewrite any existing copy that breaks them.</b>
+
+Banned words and phrases. Never use these anywhere on the site, in any form — including page copy, meta tags, alt text, aria-labels, image filenames and code comments:
+AI-powered, AI-driven, AI, platform, seamless, curated, bespoke, unforgettable, magical, dream vacation, hassle-free, world-class, elevate, "journey" used as a metaphor, "let us take care of everything", "sit back and relax", "your adventure awaits", "memories that last a lifetime".
+
+Voice rules:
+- Be specific or say nothing. Replace every adjective with a number, a name, or a concrete detail.
+- Name the person responsible. The advisor is <b>Liam</b>. Use his name, not "our team" or "we".
+- Name the failure and the plan. Say what happens when something goes wrong, not that nothing will.
+- Never make a superlative claim without evidence.
+- Short sentences. No exclamation marks. No emoji anywhere on the site.
+- Never invent a statistic, a testimonial, a client name, or a credential. If you need one I have not given you, leave a TODO and tell me.
+
+The business is <b>Expert Vacation Planners</b>, a boutique travel advisory in Orlando, Florida. It is <b>not</b> an AI product, not a booking engine, and not a software platform. It sells human planning and human accountability for complex trips, and it charges a planning fee for that work.
+
+<b>PART 2 — fix now.</b> The site currently describes itself as "AI-Powered Travel Planning" and as an "AI-driven travel planning platform for personalized itineraries, seamless reservations". Find every instance of that language — in index.html, in any meta tag, in any page component — and replace it.
+
+New title tag in index.html:
+<span class="blk">Expert Vacation Planners | Group, Sports &amp; Private Travel Advisory — Orlando, FL</span>
+New meta description:
+<span class="blk">Boutique travel advisory in Orlando. Liam plans tournament travel for sports
+clubs, reunions and corporate offsites, and private family trips — then stays
+accountable through the trip itself.</span>
+Also update the og:title and og:description tags to match, and set og:type to website.
+
+Then search the whole codebase for every banned word listed above and report back which ones you found and removed.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li>The browser tab title no longer says “AI-Powered”.</li>
+              <li>Lovable reported which banned words it found. If it says “none found”, ask it to search <code>index.html</code> specifically.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc key">
+        <div class="pchead"><span class="pn">P4</span><span class="pt">/start — the Fora intake page</span><span class="tag">Revenue</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why"><strong>This is the one that makes you money.</strong> Note the explicit routing instructions — a page component with no registered route is the single most common Lovable failure, and it produces a 404 on the page you most need working.</p>
+<pre class="ptext">Create a new page at the route /start, titled "Start Your Trip Plan". This is the most important page on the site.
+
+<b>ROUTING — do this first and confirm it works:</b>
+- Create src/pages/Start.tsx
+- Import it in src/App.tsx and register &lt;Route path="/start" element={&lt;Start /&gt;} /&gt;
+- Place it BEFORE the catch-all &lt;Route path="*" ... /&gt;, which must stay last.
+- Confirm /start loads without a 404.
+
+<b>TOP BAND</b> — deep navy background, centered, deliberately compact. Do not build a tall hero; the form must be visible almost immediately.
+- Eyebrow in IBM Plex Mono, uppercase, tracked, brass: STEP ONE OF TWO
+- H1 in Cormorant Garamond uppercase white: <b>TELL LIAM ABOUT THE TRIP</b>
+- Subhead in IBM Plex Sans 300, white at 85%, max-width 620px: "Five minutes of detail now saves an hour of back-and-forth later. Liam reads every submission himself and replies within one business day."
+- A row of three items in IBM Plex Mono, small, white at 70%, separated by thin brass vertical rules: NO OBLIGATION | NO AUTOMATED REPLY | ONE BUSINESS DAY
+
+<b>FORM BAND</b> — paper background. A container with max-width 900px, centered, with a 1px border and zero border-radius. The container must NOT have overflow:hidden and must NOT have a fixed height, or it will clip the form.
+
+Inside it, exactly this iframe:
+<span class="blk">&lt;iframe
+  src="https://secure.foratravel.com/intake/expert-vacation-planners/oFAUESMraq?utm_source=website&amp;utm_medium=start_page"
+  title="Expert Vacation Planners trip intake form"
+  className="block w-full border-0"
+  style={{ height: '1500px' }}
+  loading="lazy"
+  allow="clipboard-write"
+/&gt;</span>
+Use a single fixed tall height rather than letting the iframe scroll internally — a nested scroll area is very hard to use on a phone. The same height applies on mobile.
+
+Immediately beneath the iframe, <b>always visible and never conditional</b>, a centered line in IBM Plex Sans, muted color:
+"Form not loading? <b>Open the form in a new tab →</b>"
+The link goes to the same URL, with target="_blank" and rel="noopener noreferrer".
+
+<b>BOTTOM BAND</b> — mist background, three columns in IBM Plex Sans, stacking on mobile:
+"Would rather talk first? Call or text Liam at (407) 401-0754." — with the number as a tel:+14074010754 link
+"Prefer email? admin@expertvacationplanners.com" — as a mailto: link
+"Planning for a club or a company? Say so in the form and Liam will send the group intake instead."
+
+Also add to index.html &lt;head&gt;:
+<span class="blk">&lt;link rel="preconnect" href="https://secure.foratravel.com"&gt;</span>
+Finally, find every existing button or link on the site labelled "Start Your Trip Plan", "Get Started", "Plan My Trip", "Contact", or similar, and point it at /start.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing — do all four</span>
+            <ul>
+              <li>Open <code>/start</code> directly in the preview URL. It loads, no 404.</li>
+              <li><strong>The Fora form actually renders inside the box.</strong> If it is blank, open the browser console (right-click → Inspect → Console). An <code>X-Frame-Options</code> error means Fora blocks embedding — that is not a bug you can fix. Use the repair prompt <strong>R2</strong> at the bottom of this page instead.</li>
+              <li>The “open in a new tab” link works and lands on the real form.</li>
+              <li>On a phone, the whole page scrolls normally — the form does not scroll inside its own little window.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P5</span><span class="pt">Header, footer, sticky mobile CTA</span><span class="tag">Revenue</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Puts the phone number and the intake button on every page in one move. The bottom-padding instruction matters — without it the sticky bar covers your footer on mobile.</p>
+<pre class="ptext">Rebuild the site header and footer, and add a sticky mobile call-to-action bar.
+
+<b>HEADER</b> — sticky to the top, paper background, 1px bottom border, about 72px tall, z-index 50.
+- Left: the EVP globe logo, then the wordmark "EXPERT VACATION PLANNERS" in Cormorant Garamond 600 uppercase, tracked. The whole lockup links to /.
+- Center-right nav in IBM Plex Sans 500, 14px, uppercase, tracked: Sports (/sports) · Groups &amp; Corporate (/groups) · Private (/private) · How It Works (/how-it-works) · About (/about).
+- Right: the phone number (407) 401-0754 as a tel:+14074010754 link in IBM Plex Mono, then a solid navy button labelled <b>Start Your Trip Plan</b> linking to /start.
+- On mobile: logo plus a hamburger menu. The phone number must stay visible in the header bar itself as a small icon-plus-number tel: link — never hide it behind the menu.
+- If a nav destination does not exist yet, still link to it. I am building those pages next.
+
+<b>STICKY MOBILE CTA BAR</b> — mobile only (hidden at md and above), fixed to the bottom of the viewport, full width, deep navy background, z-index 40, split into two equal halves separated by a 1px brass rule:
+- Left half: <b>Call or Text</b> → tel:+14074010754
+- Right half: <b>Start Your Trip Plan</b> → /start
+Important: add 64px of bottom padding to the page content on mobile only, so this bar never covers the footer or the last section of any page. Also make sure its z-index sits below the mobile menu overlay, so the menu is never obstructed.
+
+<b>FOOTER</b> — full-bleed deep navy background, white text, 2px brass top border, four columns collapsing to one on mobile:
+- Column 1: the reversed white globe logo, the wordmark, and the line "Boutique travel advisory. Orlando, Florida."
+- Column 2, headed SERVICES: Sports &amp; Team Travel (/sports), Groups &amp; Corporate (/groups), Private Travel (/private), How It Works (/how-it-works)
+- Column 3, headed CONTACT, all in IBM Plex Mono: Liam · (407) 401-0754 as a tel: link · admin@expertvacationplanners.com as a mailto: link · Orlando, FL
+- Column 4: a single white-outlined button, <b>Start Your Trip Plan</b> → /start
+- A bottom hairline row: "Expert Vacation Planners · Bookings placed through Fora Travel · © 2026"
+
+Use the existing logo files in the project if they are there. If there is no logo asset, use the wordmark in Cormorant Garamond alone and leave a TODO — do not reference an image file that does not exist.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li>Every nav link goes somewhere — pages you have not built yet may 404, but the links must not be dead <code>#</code> anchors.</li>
+              <li>On a narrow window, the sticky bar appears and <strong>the footer is fully readable above it</strong>.</li>
+              <li>Tapping the phone number on a phone opens the dialer.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P6</span><span class="pt">Homepage hero + three doors</span><span class="tag">Revenue</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Replaces the AI positioning where most visitors land, and segments the three buyers in the first scroll so nobody reads copy written for someone else.</p>
+<pre class="ptext">Rebuild the top of the homepage. Replace the existing hero entirely and add a segmentation section beneath it. Do not touch the header or footer.
+
+<b>HERO</b> — full-bleed deep navy background with one high-quality photograph behind it at 35% opacity. One still image only: no carousel, no background video, no slider. If there is no suitable image in the project, use a plain deep navy background and leave a TODO — do not reference a file that does not exist. Left-aligned content, max-width 900px, generous vertical padding.
+- Eyebrow in IBM Plex Mono, uppercase, tracked, brass: ORLANDO, FLORIDA · SPORTS · CORPORATE · PRIVATE
+- H1 in Cormorant Garamond 600, uppercase, tracked, white, very large:
+  <b>TRAVEL PLANNED BY SOMEONE WHO IS ACCOUNTABLE FOR HOW THE TRIP ACTUALLY GOES.</b>
+- Subhead in IBM Plex Sans 300, 20px, white at 85%, max-width 620px:
+  "Liam plans tournament travel for sports clubs, reunions and offsites for groups, and private trips for families who would rather not spend forty hours on it. He books it, he runs the numbers, and he answers the phone while you are on the road."
+- Two buttons side by side: a solid white button reading <b>Start Your Trip Plan</b> → /start, and a white-outlined button reading <b>Call or Text — (407) 401-0754</b> → tel:+14074010754
+- Below the buttons a single thin brass hairline, then three stats inline in IBM Plex Mono, small, white at 70%, separated by brass vertical rules:
+  160 TRAVELERS · ONE TOURNAMENT | 37 GUESTS · FIVE-DAY REUNION | ONE POINT OF CONTACT
+- No animation on the headline. No scroll effects.
+
+<b>THREE DOORS</b> — directly beneath, on paper background, a section headed <b>WHO THIS IS FOR</b> in Cormorant Garamond uppercase, centered, with a brass hairline under it.
+
+Three equal cards in a row, stacking on mobile. Each: white background, 1px border, zero border-radius, generous padding, and a 3px navy top edge that turns brass on hover. No shadow, no lift, no scale transform. The whole card is clickable.
+
+Card 1 — <b>SPORTS CLUBS</b> → /sports
+"Tournament and showcase travel for clubs."
+"Hotel blocks that satisfy stay-to-play, per-player team packages, and one clear invoice per family instead of forty email threads. Run by someone who has been on the bus."
+Link text: TEAM TRAVEL →
+
+Card 2 — <b>GROUPS &amp; CORPORATE</b> → /groups
+"Reunions, offsites, and milestone trips."
+"Thirty-seven people to Hilton Head with a welcome reception, a trolley tour, a shrimp boil, and a farewell dinner. One plan, one budget, one person answering questions."
+Link text: GROUP TRAVEL →
+
+Card 3 — <b>PRIVATE TRAVEL</b> → /private
+"Families and couples."
+"Advisor rates and hotel amenities you cannot book yourself, plus a real person to call at 11pm when the connecting flight is cancelled."
+Link text: PRIVATE TRAVEL →
+
+Card titles in Cormorant Garamond uppercase tracked; the one-line summary in IBM Plex Sans 500 navy; the body in IBM Plex Sans 400 muted; the link in IBM Plex Mono uppercase tracked.
+
+Leave the rest of the homepage as it is for now — I will replace the lower sections in the next prompt.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li>No stock carousel or background video survived.</li>
+              <li>All three cards link to their pages and the hero buttons reach <code>/start</code> and the dialer.</li>
+              <li>The H1 is one single <code>h1</code> element, not a stack of styled divs.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P7</span><span class="pt">/sports — the growth engine</span><span class="tag">Revenue</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Your most differentiated service, currently invisible to search. Expect this page to out-earn the homepage. <strong>Check Liam's credentials in the hero are stated exactly right before you publish.</strong></p>
+<pre class="ptext">Create a new page at /sports. Follow the routing rules: create src/pages/Sports.tsx, register the route in App.tsx before the catch-all, and confirm it loads.
+
+Audience: club directors, directors of coaching, and team managers who have to move 40–200 people to a tournament.
+
+<b>HERO</b> — deep navy, with a real photo of a youth soccer sideline at 30% opacity if one exists in the project, otherwise plain deep navy.
+Eyebrow in brass mono: EVP | SPORTS
+H1: <b>TEAM TRAVEL RUN BY SOMEONE WHO HAS BEEN ON THE BUS.</b>
+Subhead: "Liam is a UPSL founding member, a former club owner, and played collegiately before working with Orlando City SC. He has organized the trip, paid the deposit, and chased the rooming list. He knows what breaks."
+Buttons: <b>Start Your Trip Plan</b> → /start and <b>Call or Text — (407) 401-0754</b> → tel:+14074010754
+
+<b>SECTION: WHAT CLUBS ACTUALLY NEED</b> — paper background, six items in a 3-across grid (1 across on mobile). Each item: a brass IBM Plex Mono number, a Cormorant Garamond uppercase title, and IBM Plex Sans body in muted color. No icons, no emoji.
+01 HOTEL BLOCKS THAT PASS — "Blocks negotiated against the event's stay-to-play requirements, at properties close enough that you are not spending the tournament in traffic."
+02 ONE INVOICE PER FAMILY — "The team package is priced separately from lodging and from per-person extras. Every family sees exactly what they owe and why."
+03 ROOMING LISTS THAT SURVIVE — "Rosters change up to the day of departure. Liam handles the changes with the hotel so the team manager does not have to."
+04 DEPOSITS ON A SCHEDULE — "Deposit deadlines tracked and chased. Nobody loses the block because one family missed an email."
+05 COACHES AND STAFF HANDLED — "Staff rooms, arrival timing, and meals planned around the actual match schedule, not the other way around."
+06 SOMEONE TO CALL DURING THE EVENT — "When a hotel loses a reservation on a Saturday morning, you call Liam, not a support queue."
+
+<b>SECTION: HOW A TEAM TRIP GETS BUILT</b> — mist background, five steps in a horizontal row joined by brass hairlines, stacking vertically on mobile:
+01 Event and dates confirmed → 02 Hotel block sourced and held → 03 Package priced per player → 04 Families book and pay → 05 Rosters, rooming lists and itineraries issued
+
+<b>PROOF PANEL</b> — a white panel, 1px border, zero radius, containing a brass mono label SPORTS · TAMPA BAY, FL, the Cormorant Garamond uppercase title TAMPA BAY SUPER CUP, a three-row data table in IBM Plex Mono (TEAMS — 4, PLAYERS — 47, TOTAL TRAVELERS — 160), and this paragraph:
+"Four teams, forty-seven players, and roughly one hundred sixty people including families. Hotel block negotiated against stay-to-play requirements, per-player team package priced separately from family lodging, and each family invoiced once for exactly what they owed."
+
+<b>CREDIBILITY BAND</b> — deep navy, centered. One line in Cormorant Garamond uppercase white: "TEAM TRAVEL RUN BY SOMEONE WHO HAS BEEN ON THE BUS." Beneath it in IBM Plex Mono at 70%: UPSL FOUNDING MEMBER · FORMER CLUB OWNER · ORLANDO CITY SC · COLLEGIATE PLAYER
+
+<b>CLOSING CTA BAND</b> — paper background: "Have a tournament on the calendar? Send Liam the event and the dates." with a Start Your Trip Plan button and the phone number.
+
+Set this page's browser title to "Sports Team Travel &amp; Tournament Planning | Expert Vacation Planners" and its meta description to "Tournament and showcase travel for sports clubs — hotel blocks, stay-to-play compliance, per-player packages, and one invoice per family. Orlando-based, run by Liam at Expert Vacation Planners."</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li><code>/sports</code> loads directly, and the header nav link reaches it.</li>
+              <li>The Super Cup numbers match reality and you are comfortable publishing them.</li>
+              <li>The credential line is factually exact — this is the page a club director will scrutinise.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P8</span><span class="pt">Proof + what planning costs</span><span class="tag">Revenue</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">The two objections that stop people submitting: “can you actually handle this?” and “what is this going to cost me?” Note the fee is framed on trip shape, not a percentage of spend — that is the line proving you have no incentive to upsell.</p>
+<pre class="ptext">Add two sections to the homepage, below the three-door section and above the footer. Replace any existing generic "services", "why choose us", "features" or testimonial-placeholder sections in that area.
+
+<b>SECTION ONE: RECENT WORK</b> — mist background, headed RECENT WORK in Cormorant Garamond uppercase with the eyebrow WHAT THIS LOOKS LIKE IN PRACTICE.
+
+Two panels side by side, stacking on mobile. Each is a white panel with a 1px border and zero border-radius containing: a small brass IBM Plex Mono uppercase label, a Cormorant Garamond uppercase title, a three-row data table in IBM Plex Mono (label muted, value navy), and a short paragraph.
+
+Panel 1 — label GROUP · HILTON HEAD, SC
+Title: RETIRED GENERAL OFFICERS REUNION
+Rows: TRAVELERS — 37 · DURATION — 5 DAYS · VENDORS COORDINATED — 6
+"A welcome reception, a trolley tour of Sea Pines, a shrimp boil, a charter bus, and a farewell dinner across five days. Liam held the budget, chased every RSVP, and paid the deposits on schedule. The families received one itinerary and one number to call."
+
+Panel 2 — label SPORTS · TAMPA BAY, FL
+Title: TAMPA BAY SUPER CUP
+Rows: TEAMS — 4 · PLAYERS — 47 · TOTAL TRAVELERS — 160
+"Four teams, forty-seven players, and roughly one hundred sixty people including families. Hotel block negotiated against stay-to-play requirements, per-player team package priced separately from family lodging, and each family invoiced once for exactly what they owed."
+
+Beneath both panels, centered: "Planning something similar? <b>Start your trip plan →</b>" linking to /start.
+
+<b>SECTION TWO: WHAT PLANNING COSTS</b> — paper background, headed WHAT PLANNING COSTS with the eyebrow NO SURPRISES. Two columns, stacking on mobile.
+
+Left column (60%), IBM Plex Sans:
+"Expert Vacation Planners charges a planning fee. It is quoted in writing before any work begins, and it does not change after you accept it.
+
+The fee is built from the actual shape of the trip — how many people, how many days, and how many vendors have to be coordinated — not from a percentage of what you spend. That means Liam has no reason to steer you toward a more expensive hotel.
+
+Bookings are placed through Fora Travel, which gives you advisor rates and hotel amenities — room upgrades, resort credits, breakfast — that are not available when you book direct. On many trips those amenities offset a meaningful share of the fee.
+
+What the fee does not buy is a document. It buys someone who answers the phone from the first planning call until everyone is home."
+
+Right column (40%): a white panel with a 1px border, headed THE FEE COVERS in Cormorant Garamond uppercase, then this list with 1px brass hairline separators between items:
+Vendor sourcing and negotiation · Budget building and tracking · Deposit and payment scheduling · Rooming lists and rosters · Traveler communication and follow-up · A printed itinerary for every traveler · On-trip problem solving
+
+No pricing table, no tiers, no "starting at", and no dollar figures anywhere in this section.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li>No invented testimonials appeared. If Lovable added any, tell it to remove them.</li>
+              <li>No dollar figures were invented in the fee section.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P9</span><span class="pt">/groups — reunions and corporate</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Sells to the organizer's real pain, which is never the destination — it is being the person who has to chase twenty non-responders.</p>
+<pre class="ptext">Create a new page at /groups for reunions, corporate offsites and milestone group trips. Follow the routing rules: src/pages/Groups.tsx, route registered before the catch-all, confirm it loads.
+
+<b>HERO</b> — deep navy. Eyebrow: EVP | GROUPS &amp; CORPORATE
+H1: <b>THIRTY-SEVEN PEOPLE, FIVE DAYS, ONE PERSON RESPONSIBLE.</b>
+Subhead: "Reunions, company offsites, and milestone trips where the hard part is not the destination — it is the six vendors, the deposit schedule, and the twenty people who have not replied yet."
+Buttons: <b>Start Your Trip Plan</b> → /start and <b>Call or Text — (407) 401-0754</b> → tel:+14074010754
+
+<b>SECTION: WHERE GROUP TRIPS GO WRONG</b> — paper background, four items. Each is a problem stated in Cormorant Garamond uppercase with the fix beneath it in IBM Plex Sans:
+THE BUDGET DRIFTS — "Every vendor line is tracked against the plan, with deposits paid and logged on schedule."
+NOBODY REPLIES — "Liam chases the RSVPs and the payments so the organizer is not the bad guy."
+SIX VENDORS, SIX CONTRACTS — "Venues, catering, transport and tours are sourced, negotiated and held in one place."
+THE ORGANIZER NEVER ENJOYS IT — "On the trip itself, the questions come to Liam."
+
+<b>SECTION: WHAT LIAM HANDLES</b> — mist background, a two-column list with 1px brass hairline separators:
+Venue and catering sourcing · Charter transport · Group hotel blocks · Welcome receptions and farewell dinners · Tours and activities · Budget and deposit tracking · RSVP and roster management · Printed itineraries for every traveler
+
+<b>PROOF PANEL</b> — the same white panel treatment as the homepage, using the Hilton Head reunion: label GROUP · HILTON HEAD, SC, title RETIRED GENERAL OFFICERS REUNION, rows TRAVELERS — 37 · DURATION — 5 DAYS · VENDORS COORDINATED — 6, and the same paragraph used on the homepage.
+
+<b>CLOSING CTA BAND</b> — same structure as the one on /sports, with the line "Have a group trip in mind? Send Liam the dates and the headcount."
+
+Set the page title to "Group &amp; Corporate Travel Planning | Expert Vacation Planners" and the meta description to "Reunions, corporate offsites and milestone group trips planned end to end from Orlando — vendors, budget, deposits, rosters and itineraries handled by one accountable advisor."</pre>
+          <div class="verify"><span class="eyebrow">Check</span><ul><li><code>/groups</code> loads and the nav link reaches it.</li></ul></div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P10</span><span class="pt">/private — families and couples</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">The comparison table answers the only question this buyer has: why not just book it myself?</p>
+<pre class="ptext">Create a new page at /private for families and couples. Follow the routing rules: src/pages/Private.tsx, route registered before the catch-all, confirm it loads.
+
+<b>HERO</b> — deep navy. Eyebrow: EVP | PRIVATE
+H1: <b>YOU COULD PLAN IT YOURSELF. THIS IS WHAT YOU GET INSTEAD.</b>
+Subhead: "Liam books through Fora Travel, which means advisor rates and hotel amenities you cannot get on your own — and a real person to call when something goes wrong at the airport."
+Buttons: <b>Start Your Trip Plan</b> → /start and <b>Call or Text — (407) 401-0754</b> → tel:+14074010754
+
+<b>SECTION: THE DIFFERENCE</b> — a two-column comparison table with hairline borders and zero radius, in IBM Plex Sans. Left column headed BOOKING IT YOURSELF, right column headed BOOKING THROUGH LIAM. On mobile, stack each pair rather than shrinking the table.
+"Public rate" / "Advisor rate, plus amenities — upgrades, resort credit, breakfast where available"
+"A confirmation email" / "A written itinerary with every reservation in one place"
+"A support queue at 11pm" / "A phone number that Liam answers"
+"Hours of tab-switching" / "One conversation, then a plan to review"
+"You absorb the problem" / "Liam fixes it before you have to"
+
+<b>SECTION: HOW IT WORKS</b> — mist background, three steps: 01 Tell Liam about the trip → 02 Review the plan and the fee → 03 Approve and travel
+
+<b>CLOSING CTA BAND</b> — same structure as the other vertical pages.
+
+Set the page title to "Private &amp; Family Travel Planning | Expert Vacation Planners" and the meta description to "Private and family travel planned by a named advisor in Orlando. Advisor rates and hotel amenities through Fora Travel, plus one person to call when plans change."</pre>
+          <div class="verify"><span class="eyebrow">Check</span><ul><li><code>/private</code> loads; the comparison table is readable on a phone, not squashed.</li></ul></div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P11</span><span class="pt">/about and /how-it-works</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Two pages, one prompt — they share a job: proving there is a process and a person behind it. <strong>You must fill in Liam's real biography yourself.</strong> The prompt explicitly forbids Lovable inventing it, and leaves you a TODO instead.</p>
+<pre class="ptext">Create two pages. Follow the routing rules for both: src/pages/HowItWorks.tsx and src/pages/About.tsx, routes registered before the catch-all, both confirmed loading.
+
+<b>PAGE 1 — /how-it-works</b>
+Hero on deep navy, H1: <b>HOW PLANNING ACTUALLY WORKS</b>
+Then five stages down the page, each a full-width row with a brass IBM Plex Mono number on the left and the content on the right, separated by 1px brass hairlines:
+01 THE INTAKE — "You fill out the trip form. It takes about five minutes and covers dates, travelers, budget range, and what matters most to you."
+02 THE CALL — "Liam calls within one business day. This is where the trip gets real: what is fixed, what is flexible, and what it is going to cost."
+03 THE PLAN AND THE FEE — "You receive a written plan with vendors, dates, and a fixed planning fee. Nothing is booked and nothing is owed until you approve it."
+04 BOOKING AND PAYMENTS — "Liam places the bookings through Fora Travel, tracks every deposit deadline, and keeps the budget current."
+05 THE TRIP — "Every traveler gets an itinerary. During the trip, questions come to Liam. Not to you, and not to a call center."
+Then repeat the WHAT PLANNING COSTS section from the homepage. Close with a CTA band.
+Page title: "How It Works | Expert Vacation Planners"
+
+<b>PAGE 2 — /about</b>
+Hero on deep navy. H1: <b>LIAM.</b>
+If there is a photograph of Liam in the project, use it. If there is not, use a plain deep navy hero and leave a TODO comment — do not use a stock portrait or an illustration of a person.
+
+Body in IBM Plex Sans, written in the first person, in short paragraphs. Structure it as: collegiate playing career, work with Orlando City SC, founding member of the UPSL, former club owner, and why running a club taught him what group travel actually costs people in time and stress. Then a paragraph on why Expert Vacation Planners charges a fee — because being paid by the traveler rather than by booking volume is what makes accountability possible.
+
+<b>Critical: do not invent any biographical detail.</b> I have given you the roles but not the years, the club names, or the specific job title at Orlando City SC. Write the structure, and put a clearly visible TODO comment everywhere I need to supply a specific fact. Do not guess a date, a team name, or a title.
+
+End the page on the positioning line, set in Cormorant Garamond uppercase, large:
+"TRAVEL PLANNED BY SOMEONE WHO IS ACCOUNTABLE FOR HOW THE TRIP ACTUALLY GOES."
+Then a contact block in IBM Plex Mono: Liam · (407) 401-0754 · admin@expertvacationplanners.com · Orlando, FL
+Page title: "About Liam | Expert Vacation Planners"</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li>Both pages load and the nav links reach them.</li>
+              <li><strong>Read the About page word by word.</strong> If Lovable invented a year, a club name or a job title despite the instruction, replace it with the truth before you go further.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P12</span><span class="pt">Rebuild /destinations as proof</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Keeps the URL and its search equity while changing what the page argues. The data-array instruction is what lets you add a future trip in one line instead of a rebuild.</p>
+<pre class="ptext">Rewrite the existing /destinations page. Keep the URL exactly as it is — it already has search history. Change what the page does.
+
+It currently reads as a catalogue of places you can be sent, which invites the reaction "then I will book it myself". Reframe it as evidence of work already done.
+
+H1: <b>WHERE WE HAVE PLANNED</b>
+Subhead: "Expert Vacation Planners is not a booking site and this is not a brochure. These are trips Liam has planned, with what each one actually involved."
+
+Below, a grid of trip panels — white background, 1px border, zero radius. Each panel contains: a photograph if one exists in the project, a brass IBM Plex Mono label naming the vertical and the location, a Cormorant Garamond uppercase trip title, a three-row IBM Plex Mono data table, and two sentences of plain description.
+
+<b>Build the grid from a data array</b> defined at the top of the file — an array of trip objects mapped over to render the panels. Do not hardcode each panel as separate JSX. I need to be able to add a trip by adding one entry to that array.
+
+Seed it with exactly two entries, using the same content as the homepage proof panels: the Hilton Head Retired General Officers Reunion, and the Tampa Bay Super Cup. Do not invent any additional trips to fill the grid out — two real entries is better than six invented ones.
+
+Below the grid, a mist band: "Somewhere not on this list? Liam plans trips worldwide through Fora Travel. Tell him where you are going." with a <b>Start Your Trip Plan</b> button linking to /start.
+
+Set the page title to "Trips We Have Planned | Expert Vacation Planners" and the meta description to "Real group, sports and private trips planned by Expert Vacation Planners — travelers, duration and what was coordinated on each."</pre>
+          <div class="verify"><span class="eyebrow">Check</span>
+            <ul>
+              <li><code>/destinations</code> still resolves at the same URL.</li>
+              <li>Only the two real trips appear — no invented filler entries.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P13</span><span class="pt">SEO infrastructure</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">The <code>HelmetProvider</code> step is the break risk here — if Lovable adds Helmet without wrapping the app in the provider, every page throws a blank white screen. The prompt calls it out explicitly.</p>
+<pre class="ptext">Set up proper per-page SEO. Right now every page shares one title and one description, which suppresses all of them in search.
+
+1. Install react-helmet-async. <b>Critical:</b> wrap the app in &lt;HelmetProvider&gt; in src/main.tsx. If Helmet is used without the provider, every page renders a blank white screen — do this step first and confirm the site still loads before continuing.
+
+2. Add a reusable &lt;Seo /&gt; component that takes title, description and an optional path, and renders the title tag, the meta description, a canonical link, and Open Graph and Twitter card tags.
+
+3. Use it on every page with the titles and descriptions already set in the earlier prompts. The homepage uses:
+   Title: "Expert Vacation Planners | Group, Sports &amp; Private Travel Advisory — Orlando, FL"
+   Description: "Boutique travel advisory in Orlando. Liam plans tournament travel for sports clubs, reunions and corporate offsites, and private family trips — then stays accountable through the trip itself."
+
+4. Add a static public/robots.txt allowing all crawlers and pointing at the sitemap.
+
+5. Add a static public/sitemap.xml listing: /, /sports, /groups, /private, /how-it-works, /about, /destinations, /start
+
+6. Add JSON-LD structured data to the homepage using schema.org <b>TravelAgency</b>: name "Expert Vacation Planners", telephone "+1-407-401-0754", email "admin@expertvacationplanners.com", addressLocality "Orlando", addressRegion "FL", addressCountry "US", the site URL, the logo, and areaServed "Worldwide".
+
+7. Give every image a descriptive alt attribute. No empty alt on a content image.
+
+8. Confirm each page has exactly one h1 and that headings descend in order without skipping a level.
+
+After this, tell me every page's final title tag so I can check them.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li><strong>The site still loads.</strong> A blank white screen here means <code>HelmetProvider</code> is missing — tell Lovable to wrap the app in it.</li>
+              <li>Each page shows a different browser tab title as you navigate.</li>
+              <li><code>/sitemap.xml</code> and <code>/robots.txt</code> both open in the browser.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">P14</span><span class="pt">Analytics, performance, final QA</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Point 1 under Analytics is the honest constraint: the form sits on Fora's domain, so your site can never see a submission. Measure intent, reconcile against Fora.</p>
+<pre class="ptext">Final pass across the whole site. Do these in order and report on each.
+
+<b>ANALYTICS</b>
+1. Add Google Analytics 4 via gtag.js in index.html, with the measurement ID as an environment variable rather than hardcoded. If I have not given you an ID yet, wire it up and leave a clearly marked TODO.
+2. Fire a custom event "start_intake_click" on every click of any "Start Your Trip Plan" button, passing the originating page path as a parameter, so I can see which vertical page drives intake.
+3. Fire "phone_click" on any tel: link click and "email_click" on any mailto: link click.
+4. The Fora form is on another domain, so the site cannot detect an actual submission. Do not attempt to read into the iframe or listen for its events — it will not work. Track clicks and /start pageviews only.
+
+<b>PERFORMANCE</b>
+5. Convert images to WebP and give every one explicit width and height attributes to prevent layout shift.
+6. Lazy-load every image below the fold.
+7. Remove unused component libraries, icon packs and animation libraries from the bundle.
+8. Confirm the Google Fonts request loads only the weights actually used — Cormorant Garamond 600, IBM Plex Sans 300/400/500/600, IBM Plex Mono 400/500 — with display=swap.
+
+<b>ACCESSIBILITY</b>
+9. Check every text-on-background pair meets WCAG AA contrast. Two brand rules to enforce specifically: the horizon blue (#2E5F86) must NEVER appear on a navy background, and brass (#B08D57) on white is only permitted at 24px and above.
+10. Every interactive element needs a visible focus state — a 2px square brass outline.
+11. The site must be fully keyboard-navigable, and the mobile menu must trap focus correctly and be closable with the Escape key.
+
+<b>FINAL SWEEP</b>
+12. Search the entire codebase for these words and remove every instance, including in meta tags, alt text, aria-labels, image filenames and comments: AI-powered, AI-driven, platform, seamless, curated, bespoke, unforgettable, magical, dream vacation, hassle-free, world-class, elevate.
+13. Confirm border-radius is 0 everywhere.
+14. Confirm every call-to-action points at /start and every phone number is a working tel: link.
+15. Confirm all eight routes load without a 404: /, /sports, /groups, /private, /how-it-works, /about, /destinations, /start
+16. Test every page at 375px, 768px and 1440px width and fix anything that overflows horizontally.
+
+Report what you found and fixed for each numbered item.</pre>
+          <div class="verify"><span class="eyebrow">Final check</span>
+            <ul>
+              <li>Walk all eight routes yourself. Every one loads.</li>
+              <li>No page scrolls sideways at 375px.</li>
+              <li>The Fora form still renders on <code>/start</code> — this is the one to re-check after any big change.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="shead">
+      <span class="eyebrow">If something goes wrong</span>
+      <h2>Three repair prompts</h2>
+      <p class="sub">Paste the matching one instead of trying to describe the problem. If none of them helps, revert to your last labelled version and re-run that prompt.</p>
+    </div>
+    <div class="plist">
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">R1</span><span class="pt">The site broke</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+<pre class="ptext">The last change broke the site. Do not add features or redesign anything — diagnose and repair only.
+
+1. Report the exact build or runtime error.
+2. Check these four things in order and tell me what you find:
+   - Are all the color values in index.css still in the space-separated "H S% L%" format, with no hex and no hsl() wrapper?
+   - Is every route in App.tsx registered BEFORE the catch-all path="*" route?
+   - Is every imported component actually exported from the file it is imported from?
+   - Is every package that is imported actually present in package.json?
+3. Fix the smallest possible thing that restores the site. Do not refactor anything else.
+4. Tell me exactly what was broken and what you changed.</pre>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">R2</span><span class="pt">The Fora form will not embed</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why">Use this if the console showed an <code>X-Frame-Options</code> or <code>frame-ancestors</code> error on <code>/start</code>. Fora is blocking embedding; that is their server's decision and no code change on your side overrides it. This converts nearly as well, because the click is already a committed action.</p>
+<pre class="ptext">The Fora intake form cannot be embedded — their server blocks iframing with X-Frame-Options. Do not try to work around this: no proxying, no fetching the form's HTML, no alternative embed technique. Rebuild /start as a pre-frame page instead.
+
+Remove the iframe entirely. Keep the top band exactly as it is. Replace the form band with, on paper background, centered, max-width 700px:
+
+- A Cormorant Garamond uppercase heading: <b>WHAT LIAM WILL ASK YOU</b>
+- Three items in a row, each with a brass IBM Plex Mono number and a short line in IBM Plex Sans:
+  01 WHERE AND WHEN — "Destination if you have one, dates or a rough window."
+  02 WHO IS TRAVELING — "Headcount, and whether it is a club, a company or a family."
+  03 WHAT MATTERS MOST — "Budget range, and the part of this you least want to handle yourself."
+- Beneath that, one large solid navy button, wider than the default, reading <b>Open the trip form →</b>, linking to
+  https://secure.foratravel.com/intake/expert-vacation-planners/oFAUESMraq?utm_source=website&amp;utm_medium=start_page
+  with target="_blank" and rel="noopener noreferrer".
+- Directly under the button, a small line in muted IBM Plex Sans: "Opens in a new tab. Takes about five minutes."
+- Then a divider and: "Would rather talk first? Call or text Liam at (407) 401-0754." with the number as a tel: link.
+
+Keep the bottom band as it is.</pre>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pchead"><span class="pn">R3</span><span class="pt">Lovable changed something I did not ask for</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+<pre class="ptext">You changed things I did not ask for in that last prompt. List every file you modified and every change you made that was not explicitly requested, then revert only those unrequested changes while keeping the ones I did ask for.
+
+From now on, before making any change that touches a file outside the scope of my prompt, stop and ask me first.</pre>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="note">
+      <span class="eyebrow">Two things only you can supply</span>
+      <p><strong>Liam's real biography</strong> — the years, the club names, and the exact job title at Orlando City SC. Prompt 11 deliberately forbids Lovable inventing them and leaves TODOs instead; fill those in before the About page goes public. And <strong>confirmation that the trip figures are accurate and publishable</strong> — Hilton Head at 37 travelers, Tampa Bay Super Cup at 4 teams, 47 players, 160 people. If you would rather not name the clients, keep every number and change the titles to “A retired officers' reunion group” and “A Florida youth soccer club”.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Expert Vacation Planners · Orlando, FL</span>
+    <span>14 Prompts · 3 Repairs</span>
+    <span>Build Pack · 30 Aug 2026</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var card = btn.closest('.pc');
+    var pre = card ? card.querySelector('pre.ptext') : null;
+    if(!pre) return;
+    var text = pre.innerText;
+    var done = function(){
+      btn.textContent = 'Copied';
+      btn.setAttribute('data-done','1');
+      setTimeout(function(){ btn.textContent = 'Copy'; btn.removeAttribute('data-done'); }, 1800);
+    };
+    var fallback = function(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.select();
+      var ok=false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok=false; }
+      document.body.removeChild(ta);
+      if(ok){ done(); } else { btn.textContent='Select it'; setTimeout(function(){btn.textContent='Copy';},1800); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+});
+</script>
