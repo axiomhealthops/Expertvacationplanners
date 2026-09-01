@@ -140,9 +140,9 @@ td.dim{color:var(--ink-2)}
       </svg>
       <div><b>Expert Vacation Planners</b><span>Lovable Build Pack</span></div>
     </div>
-    <h1>Fourteen prompts, in order, built not to break.</h1>
+    <h1>Fifteen prompts, in order, built not to break.</h1>
     <p class="lede">Ordered by revenue impact. Every prompt is additive, names the exact files and routes to touch, and ends with a check you can run in ten seconds before moving on.</p>
-    <div class="metarow"><div>14 Prompts</div><div>Paste one at a time</div><div>Revert point after each</div></div>
+    <div class="metarow"><div>15 Prompts</div><div>Paste one at a time</div><div>Revert point after each</div></div>
   </div>
 </header>
 
@@ -171,7 +171,7 @@ td.dim{color:var(--ink-2)}
     <div class="shead">
       <span class="eyebrow">Order of operations</span>
       <h2>Why this order</h2>
-      <p class="sub">Prompts 1–3 are foundation: they take about ten minutes and everything after them inherits the result, so running them first prevents building the whole site twice. From Prompt 4 down it is pure revenue order.</p>
+      <p class="sub">Prompts 1–3b are foundation: they take about ten minutes and everything after them inherits the result, so running them first prevents building the whole site twice. From Prompt 4 down it is pure revenue order.</p>
     </div>
     <div class="tbox">
       <table>
@@ -180,6 +180,7 @@ td.dim{color:var(--ink-2)}
           <tr><td class="k">P1</td><td><strong>Guardrails</strong></td><td class="dim">No visual change. Stops the other thirteen from breaking anything</td></tr>
           <tr><td class="k">P2</td><td><strong>Brand tokens &amp; type</strong></td><td class="dim">Everything built after this inherits the identity automatically</td></tr>
           <tr><td class="k">P3</td><td><strong>Copy rules + title fix</strong></td><td class="dim">Kills the “AI-Powered” title today, and stops it regenerating later</td></tr>
+          <tr><td class="k">P3b</td><td><strong>Company voice correction</strong></td><td class="dim">Sets the firm, not an individual, as the voice — before any page copy is written</td></tr>
           <tr><td class="k">P4</td><td><strong>/start — Fora intake</strong></td><td class="dim"><strong>Leads start arriving.</strong> The highest-value single change on the list</td></tr>
           <tr><td class="k">P5</td><td><strong>Header, footer, mobile CTA</strong></td><td class="dim">Puts the CTA and the phone number on every page at once</td></tr>
           <tr><td class="k">P6</td><td><strong>Homepage hero + three doors</strong></td><td class="dim">Fixes the positioning where most visitors land</td></tr>
@@ -318,7 +319,7 @@ AI-powered, AI-driven, AI, platform, seamless, curated, bespoke, unforgettable, 
 
 Voice rules:
 - Be specific or say nothing. Replace every adjective with a number, a name, or a concrete detail.
-- Name the person responsible. The advisor is <b>Liam</b>. Use his name, not "our team" or "we".
+- Name who is responsible. The actor is <b>Expert Vacation Planners</b>, or <b>your advisor</b> — the one advisor assigned to a trip. Never build copy around an individual's name, and never use vague plurals like "our team of experts".
 - Name the failure and the plan. Say what happens when something goes wrong, not that nothing will.
 - Never make a superlative claim without evidence.
 - Short sentences. No exclamation marks. No emoji anywhere on the site.
@@ -331,9 +332,9 @@ The business is <b>Expert Vacation Planners</b>, a boutique travel advisory in O
 New title tag in index.html:
 <span class="blk">Expert Vacation Planners | Group, Sports &amp; Private Travel Advisory — Orlando, FL</span>
 New meta description:
-<span class="blk">Boutique travel advisory in Orlando. Liam plans tournament travel for sports
-clubs, reunions and corporate offsites, and private family trips — then stays
-accountable through the trip itself.</span>
+<span class="blk">Boutique travel advisory in Orlando. Expert Vacation Planners plans tournament
+travel for sports clubs, reunions and corporate offsites, and private family
+trips — one advisor accountable from the first call until everyone is home.</span>
 Also update the og:title and og:description tags to match, and set og:type to website.
 
 Then search the whole codebase for every banned word listed above and report back which ones you found and removed.</pre>
@@ -341,6 +342,35 @@ Then search the whole codebase for every banned word listed above and report bac
             <ul>
               <li>The browser tab title no longer says “AI-Powered”.</li>
               <li>Lovable reported which banned words it found. If it says “none found”, ask it to search <code>index.html</code> specifically.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="pc key">
+        <div class="pchead"><span class="pn">P3b</span><span class="pt">Company voice correction</span><span class="tag">Paste now</span><button class="copy" type="button">Copy</button></div>
+        <div class="pbody">
+          <p class="why"><strong>Paste this before P4.</strong> Prompt 3 told Lovable to name an individual advisor; this overrides that. The accountability promise does not disappear — it moves from a person to an assignment, which is the stronger version for a firm that is hiring.</p>
+<pre class="ptext">Correction to the voice rules I gave you earlier. This overrides the instruction to name an individual advisor.
+
+Expert Vacation Planners is a firm with a team of advisors, not a solo operator. Never build page copy around one person's name.
+
+<b>WHO THE ACTOR IS.</b> Use one of these, never a personal name:
+- "Expert Vacation Planners" — for what the firm does
+- "we" and "us" — in running copy, used sparingly
+- "your advisor" — for the one advisor assigned to a trip
+
+<b>THE ACCOUNTABILITY PROMISE STAYS.</b> It moves from a person to an assignment. Every trip is owned by one advisor from the first call until everyone is home. The client is never passed between departments, never repeats their trip details, and never gets a support queue. Say that plainly wherever the earlier copy would have named an individual.
+
+<b>ADDITIONALLY BANNED</b>, on top of the earlier list: "our team of experts", "our passionate travel specialists", "our dedicated professionals", "we pride ourselves", "trusted by travelers everywhere", and any claim about how many people work here or how many trips have been booked. A vague plural is worse than a name — be specific about the promise instead of describing the staff.
+
+<b>FOUNDER CREDENTIALS.</b> The firm's sports credibility comes from its founder: a UPSL founding member, a former club owner, a collegiate player who worked with Orlando City SC. Attribute this to "the founder" or "founded by", never to "our team". Use it in only two places — the /about page and the credibility band on the sports page. Do not repeat it on every page.
+
+If any page you have already built names an individual advisor, rewrite it to the company voice now, and tell me which files you changed.</pre>
+          <div class="verify"><span class="eyebrow">Check before continuing</span>
+            <ul>
+              <li>Lovable confirms the rule change and reports any page it rewrote.</li>
+              <li>If it says it rewrote nothing, that is fine — you had not built the copy pages yet.</li>
             </ul>
           </div>
         </div>
@@ -360,8 +390,8 @@ Then search the whole codebase for every banned word listed above and report bac
 
 <b>TOP BAND</b> — deep navy background, centered, deliberately compact. Do not build a tall hero; the form must be visible almost immediately.
 - Eyebrow in IBM Plex Mono, uppercase, tracked, brass: STEP ONE OF TWO
-- H1 in Cormorant Garamond uppercase white: <b>TELL LIAM ABOUT THE TRIP</b>
-- Subhead in IBM Plex Sans 300, white at 85%, max-width 620px: "Five minutes of detail now saves an hour of back-and-forth later. Liam reads every submission himself and replies within one business day."
+- H1 in Cormorant Garamond uppercase white: <b>TELL US ABOUT THE TRIP</b>
+- Subhead in IBM Plex Sans 300, white at 85%, max-width 620px: "Five minutes of detail now saves an hour of back-and-forth later. An advisor reads every submission — not an autoresponder — and replies within one business day."
 - A row of three items in IBM Plex Mono, small, white at 70%, separated by thin brass vertical rules: NO OBLIGATION | NO AUTOMATED REPLY | ONE BUSINESS DAY
 
 <b>FORM BAND</b> — paper background. A container with max-width 900px, centered, with a 1px border and zero border-radius. The container must NOT have overflow:hidden and must NOT have a fixed height, or it will clip the form.
@@ -382,9 +412,12 @@ Immediately beneath the iframe, <b>always visible and never conditional</b>, a c
 The link goes to the same URL, with target="_blank" and rel="noopener noreferrer".
 
 <b>BOTTOM BAND</b> — mist background, three columns in IBM Plex Sans, stacking on mobile:
-"Would rather talk first? Call or text Liam at (407) 401-0754." — with the number as a tel:+14074010754 link
+"Would rather talk first? Call or text us at (407) 401-0754." — with the number as a tel:+14074010754 link
 "Prefer email? admin@expertvacationplanners.com" — as a mailto: link
-"Planning for a club or a company? Say so in the form and Liam will send the group intake instead."
+"Planning for a club or a company? Say so in the form and we will send the group intake instead."
+
+Beneath those three columns, centered, one line in IBM Plex Mono, small, muted:
+"Expert Vacation Planners · Boutique travel advisory · Orlando, Florida · Bookings placed through Fora Travel"
 
 Also add to index.html &lt;head&gt;:
 <span class="blk">&lt;link rel="preconnect" href="https://secure.foratravel.com"&gt;</span>
@@ -421,7 +454,7 @@ Important: add 64px of bottom padding to the page content on mobile only, so thi
 <b>FOOTER</b> — full-bleed deep navy background, white text, 2px brass top border, four columns collapsing to one on mobile:
 - Column 1: the reversed white globe logo, the wordmark, and the line "Boutique travel advisory. Orlando, Florida."
 - Column 2, headed SERVICES: Sports &amp; Team Travel (/sports), Groups &amp; Corporate (/groups), Private Travel (/private), How It Works (/how-it-works)
-- Column 3, headed CONTACT, all in IBM Plex Mono: Liam · (407) 401-0754 as a tel: link · admin@expertvacationplanners.com as a mailto: link · Orlando, FL
+- Column 3, headed CONTACT, all in IBM Plex Mono: (407) 401-0754 as a tel: link · admin@expertvacationplanners.com as a mailto: link · Orlando, FL
 - Column 4: a single white-outlined button, <b>Start Your Trip Plan</b> → /start
 - A bottom hairline row: "Expert Vacation Planners · Bookings placed through Fora Travel · © 2026"
 
@@ -447,7 +480,7 @@ Use the existing logo files in the project if they are there. If there is no log
 - H1 in Cormorant Garamond 600, uppercase, tracked, white, very large:
   <b>TRAVEL PLANNED BY SOMEONE WHO IS ACCOUNTABLE FOR HOW THE TRIP ACTUALLY GOES.</b>
 - Subhead in IBM Plex Sans 300, 20px, white at 85%, max-width 620px:
-  "Liam plans tournament travel for sports clubs, reunions and offsites for groups, and private trips for families who would rather not spend forty hours on it. He books it, he runs the numbers, and he answers the phone while you are on the road."
+  "Expert Vacation Planners plans tournament travel for sports clubs, reunions and offsites for groups, and private trips for families who would rather not spend forty hours on it. One advisor books it, runs the numbers, and answers the phone while you are on the road."
 - Two buttons side by side: a solid white button reading <b>Start Your Trip Plan</b> → /start, and a white-outlined button reading <b>Call or Text — (407) 401-0754</b> → tel:+14074010754
 - Below the buttons a single thin brass hairline, then three stats inline in IBM Plex Mono, small, white at 70%, separated by brass vertical rules:
   160 TRAVELERS · ONE TOURNAMENT | 37 GUESTS · FIVE-DAY REUNION | ONE POINT OF CONTACT
@@ -488,7 +521,7 @@ Leave the rest of the homepage as it is for now — I will replace the lower sec
       <article class="pc">
         <div class="pchead"><span class="pn">P7</span><span class="pt">/sports — the growth engine</span><span class="tag">Revenue</span><button class="copy" type="button">Copy</button></div>
         <div class="pbody">
-          <p class="why">Your most differentiated service, currently invisible to search. Expect this page to out-earn the homepage. <strong>Check Liam's credentials in the hero are stated exactly right before you publish.</strong></p>
+          <p class="why">Your most differentiated service, currently invisible to search. Expect this page to out-earn the homepage. <strong>Check the founder credentials in the hero are stated exactly right before you publish.</strong></p>
 <pre class="ptext">Create a new page at /sports. Follow the routing rules: create src/pages/Sports.tsx, register the route in App.tsx before the catch-all, and confirm it loads.
 
 Audience: club directors, directors of coaching, and team managers who have to move 40–200 people to a tournament.
@@ -496,16 +529,16 @@ Audience: club directors, directors of coaching, and team managers who have to m
 <b>HERO</b> — deep navy, with a real photo of a youth soccer sideline at 30% opacity if one exists in the project, otherwise plain deep navy.
 Eyebrow in brass mono: EVP | SPORTS
 H1: <b>TEAM TRAVEL RUN BY SOMEONE WHO HAS BEEN ON THE BUS.</b>
-Subhead: "Liam is a UPSL founding member, a former club owner, and played collegiately before working with Orlando City SC. He has organized the trip, paid the deposit, and chased the rooming list. He knows what breaks."
+Subhead: "Expert Vacation Planners was founded by a UPSL founding member and former club owner who played collegiately and worked with Orlando City SC. The people planning your tournament have booked the block, paid the deposit, and chased the rooming list themselves. They know what breaks."
 Buttons: <b>Start Your Trip Plan</b> → /start and <b>Call or Text — (407) 401-0754</b> → tel:+14074010754
 
 <b>SECTION: WHAT CLUBS ACTUALLY NEED</b> — paper background, six items in a 3-across grid (1 across on mobile). Each item: a brass IBM Plex Mono number, a Cormorant Garamond uppercase title, and IBM Plex Sans body in muted color. No icons, no emoji.
 01 HOTEL BLOCKS THAT PASS — "Blocks negotiated against the event's stay-to-play requirements, at properties close enough that you are not spending the tournament in traffic."
 02 ONE INVOICE PER FAMILY — "The team package is priced separately from lodging and from per-person extras. Every family sees exactly what they owe and why."
-03 ROOMING LISTS THAT SURVIVE — "Rosters change up to the day of departure. Liam handles the changes with the hotel so the team manager does not have to."
+03 ROOMING LISTS THAT SURVIVE — "Rosters change up to the day of departure. Your advisor handles the changes with the hotel so the team manager does not have to."
 04 DEPOSITS ON A SCHEDULE — "Deposit deadlines tracked and chased. Nobody loses the block because one family missed an email."
 05 COACHES AND STAFF HANDLED — "Staff rooms, arrival timing, and meals planned around the actual match schedule, not the other way around."
-06 SOMEONE TO CALL DURING THE EVENT — "When a hotel loses a reservation on a Saturday morning, you call Liam, not a support queue."
+06 SOMEONE TO CALL DURING THE EVENT — "When a hotel loses a reservation on a Saturday morning, you call your advisor directly, not a support queue."
 
 <b>SECTION: HOW A TEAM TRIP GETS BUILT</b> — mist background, five steps in a horizontal row joined by brass hairlines, stacking vertically on mobile:
 01 Event and dates confirmed → 02 Hotel block sourced and held → 03 Package priced per player → 04 Families book and pay → 05 Rosters, rooming lists and itineraries issued
@@ -513,11 +546,11 @@ Buttons: <b>Start Your Trip Plan</b> → /start and <b>Call or Text — (407) 40
 <b>PROOF PANEL</b> — a white panel, 1px border, zero radius, containing a brass mono label SPORTS · TAMPA BAY, FL, the Cormorant Garamond uppercase title TAMPA BAY SUPER CUP, a three-row data table in IBM Plex Mono (TEAMS — 4, PLAYERS — 47, TOTAL TRAVELERS — 160), and this paragraph:
 "Four teams, forty-seven players, and roughly one hundred sixty people including families. Hotel block negotiated against stay-to-play requirements, per-player team package priced separately from family lodging, and each family invoiced once for exactly what they owed."
 
-<b>CREDIBILITY BAND</b> — deep navy, centered. One line in Cormorant Garamond uppercase white: "TEAM TRAVEL RUN BY SOMEONE WHO HAS BEEN ON THE BUS." Beneath it in IBM Plex Mono at 70%: UPSL FOUNDING MEMBER · FORMER CLUB OWNER · ORLANDO CITY SC · COLLEGIATE PLAYER
+<b>CREDIBILITY BAND</b> — deep navy, centered. One line in Cormorant Garamond uppercase white: "TEAM TRAVEL RUN BY SOMEONE WHO HAS BEEN ON THE BUS." Beneath it in IBM Plex Mono at 70%: FOUNDED BY A UPSL FOUNDING MEMBER · FORMER CLUB OWNER · ORLANDO CITY SC · COLLEGIATE PLAYER
 
-<b>CLOSING CTA BAND</b> — paper background: "Have a tournament on the calendar? Send Liam the event and the dates." with a Start Your Trip Plan button and the phone number.
+<b>CLOSING CTA BAND</b> — paper background: "Have a tournament on the calendar? Send us the event and the dates." with a Start Your Trip Plan button and the phone number.
 
-Set this page's browser title to "Sports Team Travel &amp; Tournament Planning | Expert Vacation Planners" and its meta description to "Tournament and showcase travel for sports clubs — hotel blocks, stay-to-play compliance, per-player packages, and one invoice per family. Orlando-based, run by Liam at Expert Vacation Planners."</pre>
+Set this page's browser title to "Sports Team Travel &amp; Tournament Planning | Expert Vacation Planners" and its meta description to "Tournament and showcase travel for sports clubs — hotel blocks, stay-to-play compliance, per-player packages, and one invoice per family. Orlando-based team travel from Expert Vacation Planners."</pre>
           <div class="verify"><span class="eyebrow">Check before continuing</span>
             <ul>
               <li><code>/sports</code> loads directly, and the header nav link reaches it.</li>
@@ -541,7 +574,7 @@ Two panels side by side, stacking on mobile. Each is a white panel with a 1px bo
 Panel 1 — label GROUP · HILTON HEAD, SC
 Title: RETIRED GENERAL OFFICERS REUNION
 Rows: TRAVELERS — 37 · DURATION — 5 DAYS · VENDORS COORDINATED — 6
-"A welcome reception, a trolley tour of Sea Pines, a shrimp boil, a charter bus, and a farewell dinner across five days. Liam held the budget, chased every RSVP, and paid the deposits on schedule. The families received one itinerary and one number to call."
+"A welcome reception, a trolley tour of Sea Pines, a shrimp boil, a charter bus, and a farewell dinner across five days. Expert Vacation Planners held the budget, chased every RSVP, and paid the deposits on schedule. The families received one itinerary and one number to call."
 
 Panel 2 — label SPORTS · TAMPA BAY, FL
 Title: TAMPA BAY SUPER CUP
@@ -555,7 +588,7 @@ Beneath both panels, centered: "Planning something similar? <b>Start your trip p
 Left column (60%), IBM Plex Sans:
 "Expert Vacation Planners charges a planning fee. It is quoted in writing before any work begins, and it does not change after you accept it.
 
-The fee is built from the actual shape of the trip — how many people, how many days, and how many vendors have to be coordinated — not from a percentage of what you spend. That means Liam has no reason to steer you toward a more expensive hotel.
+The fee is built from the actual shape of the trip — how many people, how many days, and how many vendors have to be coordinated — not from a percentage of what you spend. That means we have no reason to steer you toward a more expensive hotel.
 
 Bookings are placed through Fora Travel, which gives you advisor rates and hotel amenities — room upgrades, resort credits, breakfast — that are not available when you book direct. On many trips those amenities offset a meaningful share of the fee.
 
@@ -587,16 +620,16 @@ Buttons: <b>Start Your Trip Plan</b> → /start and <b>Call or Text — (407) 40
 
 <b>SECTION: WHERE GROUP TRIPS GO WRONG</b> — paper background, four items. Each is a problem stated in Cormorant Garamond uppercase with the fix beneath it in IBM Plex Sans:
 THE BUDGET DRIFTS — "Every vendor line is tracked against the plan, with deposits paid and logged on schedule."
-NOBODY REPLIES — "Liam chases the RSVPs and the payments so the organizer is not the bad guy."
+NOBODY REPLIES — "Your advisor chases the RSVPs and the payments so the organizer is not the bad guy."
 SIX VENDORS, SIX CONTRACTS — "Venues, catering, transport and tours are sourced, negotiated and held in one place."
-THE ORGANIZER NEVER ENJOYS IT — "On the trip itself, the questions come to Liam."
+THE ORGANIZER NEVER ENJOYS IT — "On the trip itself, the questions come to your advisor."
 
-<b>SECTION: WHAT LIAM HANDLES</b> — mist background, a two-column list with 1px brass hairline separators:
+<b>SECTION: WHAT WE HANDLE</b> — mist background, a two-column list with 1px brass hairline separators:
 Venue and catering sourcing · Charter transport · Group hotel blocks · Welcome receptions and farewell dinners · Tours and activities · Budget and deposit tracking · RSVP and roster management · Printed itineraries for every traveler
 
 <b>PROOF PANEL</b> — the same white panel treatment as the homepage, using the Hilton Head reunion: label GROUP · HILTON HEAD, SC, title RETIRED GENERAL OFFICERS REUNION, rows TRAVELERS — 37 · DURATION — 5 DAYS · VENDORS COORDINATED — 6, and the same paragraph used on the homepage.
 
-<b>CLOSING CTA BAND</b> — same structure as the one on /sports, with the line "Have a group trip in mind? Send Liam the dates and the headcount."
+<b>CLOSING CTA BAND</b> — same structure as the one on /sports, with the line "Have a group trip in mind? Send us the dates and the headcount."
 
 Set the page title to "Group &amp; Corporate Travel Planning | Expert Vacation Planners" and the meta description to "Reunions, corporate offsites and milestone group trips planned end to end from Orlando — vendors, budget, deposits, rosters and itineraries handled by one accountable advisor."</pre>
           <div class="verify"><span class="eyebrow">Check</span><ul><li><code>/groups</code> loads and the nav link reaches it.</li></ul></div>
@@ -611,17 +644,17 @@ Set the page title to "Group &amp; Corporate Travel Planning | Expert Vacation P
 
 <b>HERO</b> — deep navy. Eyebrow: EVP | PRIVATE
 H1: <b>YOU COULD PLAN IT YOURSELF. THIS IS WHAT YOU GET INSTEAD.</b>
-Subhead: "Liam books through Fora Travel, which means advisor rates and hotel amenities you cannot get on your own — and a real person to call when something goes wrong at the airport."
+Subhead: "Expert Vacation Planners books through Fora Travel, which means advisor rates and hotel amenities you cannot get on your own — and a real person to call when something goes wrong at the airport."
 Buttons: <b>Start Your Trip Plan</b> → /start and <b>Call or Text — (407) 401-0754</b> → tel:+14074010754
 
-<b>SECTION: THE DIFFERENCE</b> — a two-column comparison table with hairline borders and zero radius, in IBM Plex Sans. Left column headed BOOKING IT YOURSELF, right column headed BOOKING THROUGH LIAM. On mobile, stack each pair rather than shrinking the table.
+<b>SECTION: THE DIFFERENCE</b> — a two-column comparison table with hairline borders and zero radius, in IBM Plex Sans. Left column headed BOOKING IT YOURSELF, right column headed BOOKING THROUGH EVP. On mobile, stack each pair rather than shrinking the table.
 "Public rate" / "Advisor rate, plus amenities — upgrades, resort credit, breakfast where available"
 "A confirmation email" / "A written itinerary with every reservation in one place"
-"A support queue at 11pm" / "A phone number that Liam answers"
+"A support queue at 11pm" / "A direct number your advisor answers"
 "Hours of tab-switching" / "One conversation, then a plan to review"
-"You absorb the problem" / "Liam fixes it before you have to"
+"You absorb the problem" / "Your advisor fixes it before you have to"
 
-<b>SECTION: HOW IT WORKS</b> — mist background, three steps: 01 Tell Liam about the trip → 02 Review the plan and the fee → 03 Approve and travel
+<b>SECTION: HOW IT WORKS</b> — mist background, three steps: 01 Tell us about the trip → 02 Review the plan and the fee → 03 Approve and travel
 
 <b>CLOSING CTA BAND</b> — same structure as the other vertical pages.
 
@@ -633,36 +666,42 @@ Set the page title to "Private &amp; Family Travel Planning | Expert Vacation Pl
       <article class="pc">
         <div class="pchead"><span class="pn">P11</span><span class="pt">/about and /how-it-works</span><button class="copy" type="button">Copy</button></div>
         <div class="pbody">
-          <p class="why">Two pages, one prompt — they share a job: proving there is a process and a person behind it. <strong>You must fill in Liam's real biography yourself.</strong> The prompt explicitly forbids Lovable inventing it, and leaves you a TODO instead.</p>
+          <p class="why">Two pages, one prompt — they share a job: proving there is a real process and a real firm behind it. The About page is written in the company voice, with the founder credentials appearing once. <strong>The prompt forbids Lovable inventing any biographical or company detail</strong> and leaves TODOs instead.</p>
 <pre class="ptext">Create two pages. Follow the routing rules for both: src/pages/HowItWorks.tsx and src/pages/About.tsx, routes registered before the catch-all, both confirmed loading.
 
 <b>PAGE 1 — /how-it-works</b>
 Hero on deep navy, H1: <b>HOW PLANNING ACTUALLY WORKS</b>
 Then five stages down the page, each a full-width row with a brass IBM Plex Mono number on the left and the content on the right, separated by 1px brass hairlines:
 01 THE INTAKE — "You fill out the trip form. It takes about five minutes and covers dates, travelers, budget range, and what matters most to you."
-02 THE CALL — "Liam calls within one business day. This is where the trip gets real: what is fixed, what is flexible, and what it is going to cost."
+02 THE CALL — "Your advisor calls within one business day. This is where the trip gets real: what is fixed, what is flexible, and what it is going to cost."
 03 THE PLAN AND THE FEE — "You receive a written plan with vendors, dates, and a fixed planning fee. Nothing is booked and nothing is owed until you approve it."
-04 BOOKING AND PAYMENTS — "Liam places the bookings through Fora Travel, tracks every deposit deadline, and keeps the budget current."
-05 THE TRIP — "Every traveler gets an itinerary. During the trip, questions come to Liam. Not to you, and not to a call center."
+04 BOOKING AND PAYMENTS — "We place the bookings through Fora Travel, track every deposit deadline, and keep the budget current."
+05 THE TRIP — "Every traveler gets an itinerary. During the trip, questions come to your advisor. Not to you, and not to a call center."
 Then repeat the WHAT PLANNING COSTS section from the homepage. Close with a CTA band.
 Page title: "How It Works | Expert Vacation Planners"
 
 <b>PAGE 2 — /about</b>
-Hero on deep navy. H1: <b>LIAM.</b>
-If there is a photograph of Liam in the project, use it. If there is not, use a plain deep navy hero and leave a TODO comment — do not use a stock portrait or an illustration of a person.
+Hero on deep navy. H1: <b>WHO YOU ARE ACTUALLY HIRING.</b>
+Subhead: "Expert Vacation Planners is a boutique travel advisory in Orlando, Florida. Every trip is assigned to one advisor who owns it from the first call until everyone is home."
+Use a plain deep navy hero unless there is a real photograph in the project. Do not use a stock portrait, an illustration of a person, or a generic office photo.
 
-Body in IBM Plex Sans, written in the first person, in short paragraphs. Structure it as: collegiate playing career, work with Orlando City SC, founding member of the UPSL, former club owner, and why running a club taught him what group travel actually costs people in time and stress. Then a paragraph on why Expert Vacation Planners charges a fee — because being paid by the traveler rather than by booking volume is what makes accountability possible.
+<b>SECTION: HOW WE WORK</b> — paper background, three items, each a Cormorant Garamond uppercase title with IBM Plex Sans body:
+ONE ADVISOR PER TRIP — "You are not passed between departments and you never explain your trip twice. One advisor owns it, and you have their direct number."
+PAID BY YOU, NOT BY VOLUME — "The planning fee is quoted in writing before any work begins. Being paid by the traveler rather than by booking volume is what makes accountability possible."
+BOOKED THROUGH FORA TRAVEL — "That gives our clients advisor rates and hotel amenities — upgrades, resort credits, breakfast — that are not available booking direct."
 
-<b>Critical: do not invent any biographical detail.</b> I have given you the roles but not the years, the club names, or the specific job title at Orlando City SC. Write the structure, and put a clearly visible TODO comment everywhere I need to supply a specific fact. Do not guess a date, a team name, or a title.
+<b>SECTION: WHERE THIS CAME FROM</b> — mist background, written in the company voice, not the first person. Expert Vacation Planners was founded by a UPSL founding member and former club owner who played collegiately and worked with Orlando City SC, and who started the firm because running a club showed exactly what group travel costs people in time and stress.
+
+<b>Critical: do not invent any biographical or company detail.</b> I have given you the founder's roles but not the years, the club names, the specific job title at Orlando City SC, or the founding date. Write the structure and put a clearly visible TODO comment everywhere I need to supply a fact. Do not guess a date, a team name, or a title. Do not write "our team of experts", "our passionate advisors", or any claim about how many people work here.
 
 End the page on the positioning line, set in Cormorant Garamond uppercase, large:
 "TRAVEL PLANNED BY SOMEONE WHO IS ACCOUNTABLE FOR HOW THE TRIP ACTUALLY GOES."
-Then a contact block in IBM Plex Mono: Liam · (407) 401-0754 · admin@expertvacationplanners.com · Orlando, FL
-Page title: "About Liam | Expert Vacation Planners"</pre>
+Then a contact block in IBM Plex Mono: (407) 401-0754 · admin@expertvacationplanners.com · Orlando, FL
+Page title: "About | Expert Vacation Planners"</pre>
           <div class="verify"><span class="eyebrow">Check before continuing</span>
             <ul>
               <li>Both pages load and the nav links reach them.</li>
-              <li><strong>Read the About page word by word.</strong> If Lovable invented a year, a club name or a job title despite the instruction, replace it with the truth before you go further.</li>
+              <li><strong>Read the About page word by word.</strong> If Lovable invented a year, a club name, a job title, or any claim about staff size despite the instruction, replace it with the truth before you go further.</li>
             </ul>
           </div>
         </div>
@@ -677,7 +716,7 @@ Page title: "About Liam | Expert Vacation Planners"</pre>
 It currently reads as a catalogue of places you can be sent, which invites the reaction "then I will book it myself". Reframe it as evidence of work already done.
 
 H1: <b>WHERE WE HAVE PLANNED</b>
-Subhead: "Expert Vacation Planners is not a booking site and this is not a brochure. These are trips Liam has planned, with what each one actually involved."
+Subhead: "Expert Vacation Planners is not a booking site and this is not a brochure. These are trips we have planned, with what each one actually involved."
 
 Below, a grid of trip panels — white background, 1px border, zero radius. Each panel contains: a photograph if one exists in the project, a brass IBM Plex Mono label naming the vertical and the location, a Cormorant Garamond uppercase trip title, a three-row IBM Plex Mono data table, and two sentences of plain description.
 
@@ -685,7 +724,7 @@ Below, a grid of trip panels — white background, 1px border, zero radius. Each
 
 Seed it with exactly two entries, using the same content as the homepage proof panels: the Hilton Head Retired General Officers Reunion, and the Tampa Bay Super Cup. Do not invent any additional trips to fill the grid out — two real entries is better than six invented ones.
 
-Below the grid, a mist band: "Somewhere not on this list? Liam plans trips worldwide through Fora Travel. Tell him where you are going." with a <b>Start Your Trip Plan</b> button linking to /start.
+Below the grid, a mist band: "Somewhere not on this list? We plan trips worldwide through Fora Travel. Tell us where you are going." with a <b>Start Your Trip Plan</b> button linking to /start.
 
 Set the page title to "Trips We Have Planned | Expert Vacation Planners" and the meta description to "Real group, sports and private trips planned by Expert Vacation Planners — travelers, duration and what was coordinated on each."</pre>
           <div class="verify"><span class="eyebrow">Check</span>
@@ -709,7 +748,7 @@ Set the page title to "Trips We Have Planned | Expert Vacation Planners" and the
 
 3. Use it on every page with the titles and descriptions already set in the earlier prompts. The homepage uses:
    Title: "Expert Vacation Planners | Group, Sports &amp; Private Travel Advisory — Orlando, FL"
-   Description: "Boutique travel advisory in Orlando. Liam plans tournament travel for sports clubs, reunions and corporate offsites, and private family trips — then stays accountable through the trip itself."
+   Description: "Boutique travel advisory in Orlando. Expert Vacation Planners plans tournament travel for sports clubs, reunions and corporate offsites, and private family trips — one advisor accountable from the first call until everyone is home."
 
 4. Add a static public/robots.txt allowing all crawlers and pointing at the sitemap.
 
@@ -819,7 +858,7 @@ Remove the iframe entirely. Keep the top band exactly as it is. Replace the form
   https://secure.foratravel.com/intake/expert-vacation-planners/oFAUESMraq?utm_source=website&amp;utm_medium=start_page
   with target="_blank" and rel="noopener noreferrer".
 - Directly under the button, a small line in muted IBM Plex Sans: "Opens in a new tab. Takes about five minutes."
-- Then a divider and: "Would rather talk first? Call or text Liam at (407) 401-0754." with the number as a tel: link.
+- Then a divider and: "Would rather talk first? Call or text us at (407) 401-0754." with the number as a tel: link.
 
 Keep the bottom band as it is.</pre>
         </div>
@@ -842,7 +881,7 @@ From now on, before making any change that touches a file outside the scope of m
   <div class="wrap">
     <div class="note">
       <span class="eyebrow">Two things only you can supply</span>
-      <p><strong>Liam's real biography</strong> — the years, the club names, and the exact job title at Orlando City SC. Prompt 11 deliberately forbids Lovable inventing them and leaves TODOs instead; fill those in before the About page goes public. And <strong>confirmation that the trip figures are accurate and publishable</strong> — Hilton Head at 37 travelers, Tampa Bay Super Cup at 4 teams, 47 players, 160 people. If you would rather not name the clients, keep every number and change the titles to “A retired officers' reunion group” and “A Florida youth soccer club”.</p>
+      <p><strong>The founder's real credentials</strong> — the years, the club names, and the exact job title at Orlando City SC. Prompt 11 deliberately forbids Lovable inventing them and leaves TODOs instead; fill those in before the About page goes public. And <strong>confirmation that the trip figures are accurate and publishable</strong> — Hilton Head at 37 travelers, Tampa Bay Super Cup at 4 teams, 47 players, 160 people. If you would rather not name the clients, keep every number and change the titles to “A retired officers' reunion group” and “A Florida youth soccer club”.</p>
     </div>
   </div>
 </section>
@@ -850,7 +889,7 @@ From now on, before making any change that touches a file outside the scope of m
 <footer class="foot">
   <div class="wrap">
     <span>Expert Vacation Planners · Orlando, FL</span>
-    <span>14 Prompts · 3 Repairs</span>
+    <span>15 Prompts · 3 Repairs</span>
     <span>Build Pack · 30 Aug 2026</span>
   </div>
 </footer>
